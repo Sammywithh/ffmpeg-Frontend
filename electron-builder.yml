@@ -49,13 +49,16 @@ win:
       arch:
         - x64
   icon: build/icon.ico
-  artifactName: FFmpeg-Workbench-${version}-win-${arch}-${target}.${ext}
 
 nsis:
+  artifactName: FFmpeg-Workbench-${version}-win-${arch}-setup.${ext}
   oneClick: false
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
+
+portable:
+  artifactName: FFmpeg-Workbench-${version}-win-${arch}-portable.${ext}
 
 mac:
   target:
