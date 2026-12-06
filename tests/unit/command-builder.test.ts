@@ -1,3 +1,4 @@
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   buildFfmpegCommand,
@@ -52,7 +53,7 @@ describe('computeOutputPath', () => {
       container: 'mp4',
       outputSuffix: '_web'
     });
-    expect(out).toBe('/videos/clip_web.mp4');
+    expect(out).toBe(path.join('/videos', 'clip_web.mp4'));
   });
 
   it('prevents input/output collision when suffix is sanitized or matches source', () => {
@@ -60,12 +61,12 @@ describe('computeOutputPath', () => {
       container: 'mp4',
       outputSuffix: ''
     });
-    expect(out).toBe('/videos/clip_converted_out.mp4');
+    expect(out).toBe(path.join('/videos', 'clip_converted_out.mp4'));
   });
 
   it('uses custom output directory when provided', () => {
     const out = computeOutputPath('/videos/clip.mp4', { container: 'mkv', outputSuffix: '_x' }, '/exports');
-    expect(out).toBe('/exports/clip_x.mkv');
+    expect(out).toBe(path.join('/exports', 'clip_x.mkv'));
   });
 });
 

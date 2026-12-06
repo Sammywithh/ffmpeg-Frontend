@@ -142,7 +142,8 @@ export function findSystemBinary(
   deps: Pick<ResolverDeps, 'platform' | 'env' | 'isExecutable'>
 ): string | null {
   const pathEnv = deps.env.PATH ?? deps.env.Path ?? '';
-  const pathEntries = pathEnv.split(path.delimiter).filter(Boolean);
+  const delimiter = deps.platform === 'win32' ? ';' : ':';
+  const pathEntries = pathEnv.split(delimiter).filter(Boolean);
   const exeNames =
     deps.platform === 'win32' ? [`${name}.exe`, `${name}.cmd`, name] : [name];
 
