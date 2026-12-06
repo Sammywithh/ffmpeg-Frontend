@@ -116,5 +116,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${GITHUB_REF_NAME}"
-          FILES=$(find release-artifacts -type f \( -name "*.deb" -o -name "*.AppImage" -o -name "*.exe" -o -name "*.dmg" -o -name "*.zip" \))
-          gh release create "$TAG" $FILES --title "FFmpeg Workbench $TAG" --generate-notes
+          mapfile -t FILES < <(find release-artifacts -type f \( -name "*.deb" -o -name "*.AppImage" -o -name "*.exe" -o -name "*.dmg" -o -name "*.zip" \))
+          gh release create "$TAG" "${FILES[@]}" --title "FFmpeg Workbench $TAG" --generate-notes
