@@ -106,6 +106,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
       - name: Download packaged artifacts
         uses: actions/download-artifact@v6
         with:
@@ -117,4 +120,12 @@ jobs:
         run: |
           TAG="${GITHUB_REF_NAME}"
           mapfile -t FILES < <(find release-artifacts -type f \( -name "*.deb" -o -name "*.AppImage" -o -name "*.exe" -o -name "*.dmg" -o -name "*.zip" \))
-          gh release create "$TAG" "${FILES[@]}" --title "FFmpeg Workbench $TAG" --generate-notes
+          if [ ${#FILES[@]} -eq 0 ]; then
+            echo "No release artifacts found." >&2
+            exit 1
+          fi
+          if gh release view "$TAG" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${FILES[@]}" --repo "${GITHUB_REPOSITORY}" --clobber
+          else
+            gh release create "$TAG" "${FILES[@]}" --repo "${GITHUB_REPOSITORY}" --title "FFmpeg Workbench $TAG" --generate-notes
+          fi
