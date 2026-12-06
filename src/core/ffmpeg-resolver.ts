@@ -73,7 +73,7 @@ function defaultGetBundledFfprobe(): string | null {
 export function defaultRunCommand(
   bin: string,
   args: string[],
-  timeoutMs = 5000
+  timeoutMs = 30000
 ): Promise<{ stdout: string; stderr: string; code: number }> {
   return new Promise((resolve) => {
     let stdout = '';

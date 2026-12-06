@@ -139,7 +139,7 @@ export function parseFfprobeJson(rawJson: string, filePath: string, fileSizeFall
 export async function probeMediaFile(
   ffprobePath: string,
   filePath: string,
-  timeoutMs = 15000
+  timeoutMs = 45000
 ): Promise<MediaInfo> {
   const stat = await fs.stat(filePath);
   if (!stat.isFile()) {
@@ -153,7 +153,7 @@ export async function probeMediaFile(
 
     const child = spawn(
       ffprobePath,
-      ['-v', 'quiet', '-print_format', 'json', '-show_format', '-show_streams', filePath],
+      ['-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', filePath],
       {
         shell: false,
         windowsHide: true,

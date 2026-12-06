@@ -87,6 +87,9 @@ beforeAll(async () => {
   systemFfmpeg = status.ffmpegPath;
   systemFfprobe = status.ffprobePath;
 
+  // Warm up ffprobe once during setup so macOS XProtect/Rosetta cold-start does not consume per-test budgets.
+  await runSyncSpawn(systemFfprobe, ['-version']);
+
   sampleMp4 = path.join(tmpDir, 'synthetic_2s.mp4');
   unicodeMp4 = path.join(tmpDir, 'clip über test 01.mp4');
   longMp4 = path.join(tmpDir, 'long_cancel.mp4');
