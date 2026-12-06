@@ -126,22 +126,24 @@ export function registerIpcHandlers(ctx: MainIpcContext): void {
 
   ipcMain.handle('dialog:openMediaFiles', async () => {
     const win = ctx.getMainWindow();
-    const res = await dialog.showOpenDialog(win ?? undefined!, {
+    const opts: Electron.OpenDialogOptions = {
       properties: ['openFile', 'multiSelections'],
       filters: [
         { name: 'Media Files', extensions: MEDIA_EXTENSIONS },
         { name: 'All Files', extensions: ['*'] }
       ]
-    });
+    };
+    const res = win ? await dialog.showOpenDialog(win, opts) : await dialog.showOpenDialog(opts);
     if (res.canceled || res.filePaths.length === 0) return [];
     return probePaths(res.filePaths);
   });
 
   ipcMain.handle('dialog:openOutputDir', async () => {
     const win = ctx.getMainWindow();
-    const res = await dialog.showOpenDialog(win ?? undefined!, {
+    const opts: Electron.OpenDialogOptions = {
       properties: ['openDirectory', 'createDirectory']
-    });
+    };
+    const res = win ? await dialog.showOpenDialog(win, opts) : await dialog.showOpenDialog(opts);
     if (res.canceled || res.filePaths.length === 0) return null;
     return res.filePaths[0] ?? null;
   });
@@ -155,10 +157,11 @@ export function registerIpcHandlers(ctx: MainIpcContext): void {
       process.platform === 'win32'
         ? [{ name: 'Executable', extensions: ['exe', 'cmd'] }, { name: 'All Files', extensions: ['*'] }]
         : [{ name: 'All Files', extensions: ['*'] }];
-    const res = await dialog.showOpenDialog(win ?? undefined!, {
+    const opts: Electron.OpenDialogOptions = {
       properties: ['openFile'],
       filters
-    });
+    };
+    const res = win ? await dialog.showOpenDialog(win, opts) : await dialog.showOpenDialog(opts);
     if (res.canceled || res.filePaths.length === 0) return null;
     return res.filePaths[0] ?? null;
   });

@@ -135,6 +135,15 @@ export class JobRunner extends EventEmitter<JobRunnerEvents> {
       return;
     }
 
+    if (this.cancelRequested) {
+      this.emit('status', {
+        jobId: job.jobId,
+        status: 'cancelled',
+        outputPath
+      });
+      return;
+    }
+
     this.onOutputRegistered?.(outputPath);
     this.activeOutputPath = outputPath;
 
