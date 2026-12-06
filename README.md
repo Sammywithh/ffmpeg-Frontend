@@ -90,4 +90,4 @@ pnpm run package:mac       # Builds macOS .dmg and .zip into release/
 
 ## License
 
-[MIT](LICENSE) © 2026 Sammywithh
+[GNU AGPL v3 or later](LICENSE) © 2026 Sammywithh
